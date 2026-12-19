@@ -48,3 +48,13 @@ INSERT INTO vacations (destination, description, start_date, end_date, price, im
 INSERT INTO users (first_name, last_name, email, password, role) VALUES
 ('Admin', 'Manager', 'admin@vacations.com', '$2b$10$/UBVjQF5ym/qBecgJD4aTOBumEJYLaXUz9jFBziSDhO4BwmE4vbHG', 'admin'),
 ('Sarah', 'Cohen', 'user@vacations.com', '$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6', 'user');
+-- Demo users (password for all: user1234) and demo likes for the report
+INSERT INTO users (first_name, last_name, email, password, role) VALUES
+('David', 'Levi', 'david@vacations.com', '$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6', 'user'),
+('Maya', 'Katz', 'maya@vacations.com', '$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6', 'user'),
+('Noam', 'Peretz', 'noam@vacations.com', '$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6', 'user');
+
+INSERT INTO likes (user_id, vacation_id) VALUES
+(3, 5), (3, 10), (3, 12), (3, 9),
+(4, 5), (4, 12), (4, 6),
+(5, 12), (5, 1), (5, 10);

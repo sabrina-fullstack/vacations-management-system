@@ -38,6 +38,7 @@ CREATE TABLE `likes` (
 
 LOCK TABLES `likes` WRITE;
 /*!40000 ALTER TABLE `likes` DISABLE KEYS */;
+INSERT INTO `likes` VALUES (5,1),(3,5),(4,5),(4,6),(3,9),(3,10),(5,10),(3,12),(4,12),(5,12);
 /*!40000 ALTER TABLE `likes` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -57,7 +58,7 @@ CREATE TABLE `users` (
   `role` varchar(20) NOT NULL DEFAULT 'user',
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -66,7 +67,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Admin','Manager','admin@vacations.com','$2b$10$/UBVjQF5ym/qBecgJD4aTOBumEJYLaXUz9jFBziSDhO4BwmE4vbHG','admin'),(2,'Sarah','Cohen','user@vacations.com','$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6','user');
+INSERT INTO `users` VALUES (1,'Admin','Manager','admin@vacations.com','$2b$10$/UBVjQF5ym/qBecgJD4aTOBumEJYLaXUz9jFBziSDhO4BwmE4vbHG','admin'),(2,'Sarah','Cohen','user@vacations.com','$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6','user'),(3,'David','Levi','david@vacations.com','$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6','user'),(4,'Maya','Katz','maya@vacations.com','$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6','user'),(5,'Noam','Peretz','noam@vacations.com','$2b$10$AvRQQdCBZFR7.LkBlOHXXenCijVhTdYlHMLzPpg66YfpQYT/c.pz6','user');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -108,4 +109,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-19 21:36:54
+-- Dump completed on 2026-12-19 22:49:54

@@ -42,7 +42,7 @@ function Report() {
       {error && <p style={{ color: "red" }}>{error}</p>}
 
       <div style={{ marginTop: "24px" }}>
-        <ResponsiveContainer width="100%" height={420}>
+        <ResponsiveContainer width="100%" height={480}>
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis
@@ -50,7 +50,7 @@ function Report() {
               interval={0}
               angle={-30}
               textAnchor="end"
-              height={100}
+              height={160}
             />
             <YAxis allowDecimals={false} />
             <Tooltip />
