@@ -1,0 +1,556 @@
+{
+  "info": {
+    "_postman_id": "9f958eae-f6ff-4202-b099-fce7d7db650e",
+    "name": "Vacations API",
+    "description": "Vacations management system. 1) Run 'Login as admin' or 'Login as user' (the token is saved automatically). 2) Run any other request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56355695",
+    "_collection_link": "https://go.postman.co/collection/56355695-9f958eae-f6ff-4202-b099-fce7d7db650e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1 - Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"email\": \"test.user@example.com\",\n  \"password\": \"test1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Creates a new user account. Change the email before sending again."
+          },
+          "response": []
+        },
+        {
+          "name": "Login as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) { pm.collectionVariables.set(\"token\", data.token); }",
+                  "pm.test(\"Login OK and token saved\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@vacations.com\",\n  \"password\": \"admin1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Saves the token automatically in the collection variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Login as user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) { pm.collectionVariables.set(\"token\", data.token); }",
+                  "pm.test(\"Login OK and token saved\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@vacations.com\",\n  \"password\": \"user1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Needed for like and unlike (admins cannot like)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 - Vacations",
+      "item": [
+        {
+          "name": "Get vacations (page 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations?page=1&filter=all&region=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "filter",
+                  "value": "all"
+                },
+                {
+                  "key": "region",
+                  "value": "all"
+                }
+              ]
+            },
+            "description": "filter: all | liked | active | upcoming. region: all | europe | asia | americas | africa. Optional: from, to (YYYY-MM-DD)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get one vacation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/{{vacationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations",
+                "{{vacationId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Like a vacation (user)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/{{vacationId}}/like",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations",
+                "{{vacationId}}",
+                "like"
+              ]
+            },
+            "description": "Run 'Login as user' first."
+          },
+          "response": []
+        },
+        {
+          "name": "Unlike a vacation (user)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/{{vacationId}}/like",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations",
+                "{{vacationId}}",
+                "like"
+              ]
+            },
+            "description": "Run 'Login as user' first."
+          },
+          "response": []
+        },
+        {
+          "name": "Add vacation (admin)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = 24 * 60 * 60 * 1000;",
+                  "const fmt = (t) => new Date(t).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set(\"newStart\", fmt(Date.now() + 10 * day));",
+                  "pm.collectionVariables.set(\"newEnd\", fmt(Date.now() + 17 * day));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set(\"newVacationId\", pm.response.json().id);",
+                  "}",
+                  "pm.test(\"Vacation created\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "destination",
+                  "value": "Test City, Spain",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "A test vacation created from Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "startDate",
+                  "value": "{{newStart}}",
+                  "type": "text"
+                },
+                {
+                  "key": "endDate",
+                  "value": "{{newEnd}}",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1500",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations"
+              ]
+            },
+            "description": "Run 'Login as admin' first. In the Body tab, choose an image file for the 'image' field. Dates are set automatically (in the future). The new id is saved in newVacationId."
+          },
+          "response": []
+        },
+        {
+          "name": "Edit vacation (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "destination",
+                  "value": "Updated Test City, Spain",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated from Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "startDate",
+                  "value": "{{newStart}}",
+                  "type": "text"
+                },
+                {
+                  "key": "endDate",
+                  "value": "{{newEnd}}",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "1600",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/{{newVacationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations",
+                "{{newVacationId}}"
+              ]
+            },
+            "description": "Edits the vacation created by 'Add vacation'. The image is optional when editing."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete vacation (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vacations/{{newVacationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vacations",
+                "{{newVacationId}}"
+              ]
+            },
+            "description": "Deletes the vacation created by 'Add vacation' (safe: does not touch the 12 original vacations)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 - Reports (admin)",
+      "item": [
+        {
+          "name": "Likes per destination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/likes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "likes"
+              ]
+            },
+            "description": "Run 'Login as admin' first."
+          },
+          "response": []
+        },
+        {
+          "name": "Likes CSV",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/likes/csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "likes",
+                "csv"
+              ]
+            },
+            "description": "Run 'Login as admin' first."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 - AI and MCP",
+      "item": [
+        {
+          "name": "AI trip recommendation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"Rome\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/recommendation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "recommendation"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ask the database (MCP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How many active vacations are there?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mcp/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mcp",
+                "ask"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4001"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "vacationId",
+      "value": "1"
+    },
+    {
+      "key": "newVacationId",
+      "value": ""
+    },
+    {
+      "key": "newStart",
+      "value": ""
+    },
+    {
+      "key": "newEnd",
+      "value": ""
+    }
+  ]
+}
