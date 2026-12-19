@@ -50,54 +50,64 @@ function McpQuestions() {
   };
 
   return (
-    <div style={{ padding: "12px", maxWidth: "700px" }}>
-      <h1>Ask the database</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Ask any question about the vacations"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          style={{ width: "420px" }}
-        />{" "}
-        <button type="submit" disabled={loading}>
-          {loading ? "Thinking..." : "Ask"}
-        </button>
-      </form>
+    <div className="page-wrap">
+      <div
+        className="page-banner"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(15,23,42,0.30), rgba(15,23,42,0.55)), url("/covers/database.jpg")',
+        }}
+      >
+        <h1>Ask the database</h1>
+        <p>Ask any question about the vacations in plain English.</p>
+      </div>
 
-      <p>
-        Examples:{" "}
-        {EXAMPLES.map((ex) => (
-          <button
-            key={ex}
-            type="button"
-            disabled={loading}
-            onClick={() => {
-              setQuestion(ex);
-              ask(ex);
-            }}
-            style={{ marginRight: "6px", marginBottom: "6px" }}
-          >
-            {ex}
+      <div className="page-card">
+        <form className="ask-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Ask any question about the vacations"
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+          />
+          <button type="submit" disabled={loading}>
+            {loading ? "Thinking..." : "Ask"}
           </button>
-        ))}
-      </p>
+        </form>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+        <div className="chips">
+          <span className="chips-label">Examples:</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              className="chip"
+              disabled={loading}
+              onClick={() => {
+                setQuestion(ex);
+                ask(ex);
+              }}
+            >
+              {ex}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {error && <div className="error-box">{error}</div>}
+
+      {loading && (
+        <div className="loading-box">
+          <span className="spinner" /> Searching the database...
+        </div>
+      )}
 
       {answer && (
-        <div
-          style={{
-            marginTop: "16px",
-            padding: "12px",
-            border: "1px solid #ccc",
-            borderRadius: "8px",
-            whiteSpace: "pre-wrap",
-          }}
-        >
-          {answer}
+        <div className="page-card answer-card">
+          <h2 className="answer-title">Answer</h2>
+          <div className="answer-text">{answer}</div>
           {toolsUsed.length > 0 && (
-            <p style={{ color: "#666", fontSize: "13px" }}>
+            <p className="tools-used">
               MCP tools used:{" "}
               {toolsUsed
                 .map((t) => `${t.name}(${JSON.stringify(t.args)})`)
